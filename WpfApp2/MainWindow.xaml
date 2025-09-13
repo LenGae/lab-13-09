@@ -1,0 +1,111 @@
+﻿<Window x:Class="WpfApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <Window.Resources>
+        <Style TargetType="Control" x:Key="FontSize">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ElementName=c1, Path=SelectedItem.Content}" Value="Маленький">
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="FontStyle" Value="Normal"/>
+                    <Setter Property="FontFamily" Value="Impact"/>
+                    <Setter Property="FontStretch" Value="SemiExpanded"/>
+                    <Setter Property="FontWeight" Value="UltraLight"/>
+                    <Setter Property="Foreground" Value="Yellow"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ElementName=c1, Path=SelectedItem.Content}" Value="Средний">
+                    <Setter Property="FontSize" Value="16"/>
+                    <Setter Property="FontStyle" Value="Italic"/>
+                    <Setter Property="FontFamily" Value="Bookman Old Style"/>
+                    <Setter Property="FontStretch" Value="Expanded"/>
+                    <Setter Property="FontWeight" Value="Thin"/>
+                    <Setter Property="Foreground" Value="Red"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ElementName=c1, Path=SelectedItem.Content}" Value="Большой">
+                    <Setter Property="FontSize" Value="24"/>
+                    <Setter Property="FontStyle" Value="Oblique"/>
+                    <Setter Property="FontFamily" Value="Ebrima"/>
+                    <Setter Property="FontStretch" Value="ExtraCondensed"/>
+                    <Setter Property="FontWeight" Value="Heavy"/>
+                    <Setter Property="Foreground" Value="Green"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontSize" Value="20" />
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="IsPressed" Value="True"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Foreground" Value="Red"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="CloseButton">
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="IsPressed" Value="True"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Foreground" Value="Red"/>
+                </MultiTrigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontSize" Value="20" />
+                </Trigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding ElementName=t1, Path=Text.Length}" Value="0"/>
+                        <Condition Binding="{Binding ElementName=t2, Path=Text.Length}" Value="0"/>
+                    </MultiDataTrigger.Conditions>
+                    <MultiDataTrigger.Setters>
+                        <Setter Property="IsEnabled" Value="True"/>
+                    </MultiDataTrigger.Setters>
+                </MultiDataTrigger>
+            </Style.Triggers>
+            <Setter Property="IsEnabled" Value="False"/>
+        </Style>
+
+        <Style TargetType="TextBox" BasedOn="{StaticResource FontSize}">
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                <GradientStop Color="Yellow" Offset="0.0" />
+                                <GradientStop Color="LimeGreen" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+            <Button>Открыть</Button>
+            <Button>Очистить</Button>
+            <Button x:Name="b3" Style="{StaticResource CloseButton}">Закрыть</Button>
+            <Slider Height="23" x:Name="slider1" Width="100" />
+        </StackPanel>
+
+        <TextBox x:Name="t1" Margin="35,89,587,294" />
+        <TextBox x:Name="t2" Margin="270,89,352,294" />
+        <ComboBox x:Name="c1" Margin="500,89,122,294">
+            <ComboBoxItem Content="Маленький" />
+            <ComboBoxItem Content="Средний" />
+            <ComboBoxItem Content="Большой" />
+        </ComboBox>
+    </Grid>
+</Window>
